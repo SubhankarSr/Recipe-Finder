@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- FIX: viewport typo (important for mobile) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h1>🍴 Recipe Finder</h1>
+        <button onclick="goToFav()">❤️ Favorites</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Find Delicious Recipes 🍕</h2>
+        <p>Search recipes by ingredients or name</p>
+
+        <!-- Category Filter -->
+        <select id="category" onchange="filterCategory()">
+            <option value="">All</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Vegetarian">Vegetarian</option>
+        </select>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search recipes...">
+            <button onclick="searchRecipe()">Search</button>
+        </div>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader">Loading...</div>
+
+    <!-- Recipe Results -->
+    <section id="recipes">
+        <h2>Recipes</h2>
+        <div class="recipe-container" id="recipeContainer">
+            <!-- Recipes will come here -->
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

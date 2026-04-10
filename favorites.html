@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- FIX: Add viewport (important for mobile) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Favorites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>❤️ Favorites</h1>
+    <a href="index.html">⬅ Back</a>
+</nav>
+
+<!-- Container -->
+<div class="recipe-container" id="favContainer"></div>
+
+<script>
+let container = document.getElementById("favContainer");
+
+// Get favorites safely
+let favs = JSON.parse(localStorage.getItem("favorites")) || [];
+
+// ✅ FIX: Handle empty favorites
+if (favs.length === 0) {
+    container.innerHTML = "<h2 style='text-align:center;'>No favorites added 😢</h2>";
+} else {
+
+    favs.forEach((meal, index) => {
+        let card = document.createElement("div");
+        card.classList.add("card");
+
+        card.innerHTML = `
+            <img src="${meal.img}" alt="${meal.name}">
+            <h3>${meal.name}</h3>
+            
+            <button onclick="viewRecipe('${meal.id}')">View</button>
+            <button onclick="removeFav(${index})">❌ Remove</button>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+// View recipe
+function viewRecipe(id){
+    window.location.href = `recipe.html?id=${id}`;
+}
+
+// ✅ NEW FEATURE: Remove from favorites
+function removeFav(index) {
+    let favs = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    favs.splice(index, 1);
+
+    localStorage.setItem("favorites", JSON.stringify(favs));
+
+    location.reload(); // refresh page
+}
+</script>
+
+</body>
+</html>
